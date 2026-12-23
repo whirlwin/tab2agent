@@ -19,7 +19,7 @@
 // "Reply"); a localized Gmail will not match the labels.
 (() => {
   "use strict";
-  const core = globalThis.Browser2Agent;
+  const core = globalThis.Tab2Agent;
 
   // An expanded message; collapsed ones in a thread lack data-message-id.
   const MESSAGE = "div.adn[data-message-id]";
@@ -31,7 +31,7 @@
   };
 
   const CSS = `
-.browser-2-agent-gmail {
+.tab2agent-gmail {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -48,15 +48,15 @@
   cursor: pointer;
   flex: none;
 }
-.browser-2-agent-gmail:hover { background: rgba(32, 33, 36, 0.06); }
-.browser-2-agent-gmail:active { background: rgba(32, 33, 36, 0.12); }
-.browser-2-agent-gmail:focus-visible {
+.tab2agent-gmail:hover { background: rgba(32, 33, 36, 0.06); }
+.tab2agent-gmail:active { background: rgba(32, 33, 36, 0.12); }
+.tab2agent-gmail:focus-visible {
   outline: 2px solid #0b57d0;
   outline-offset: -2px;
 }
-.browser-2-agent-gmail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-.browser-2-agent-gmail[data-browser-2-agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
-.browser-2-agent-gmail svg { display: block; pointer-events: none; }
+.tab2agent-gmail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
+.tab2agent-gmail[data-tab2agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
+.tab2agent-gmail svg { display: block; pointer-events: none; }
 `;
 
   // Email data ----------------------------------------------------------------
@@ -151,7 +151,7 @@
     return { prompt: core.gmailPrompt(mode, threadLink(message)), email: collectEmail(message) };
   }
 
-  globalThis.Browser2AgentSite.register({
+  globalThis.Tab2AgentSite.register({
     id: "gmail",
     css: CSS,
     iconSize: 20,

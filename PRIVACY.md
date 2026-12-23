@@ -1,6 +1,6 @@
 # Privacy policy
 
-Browser 2 Agent is a Chrome extension that adds a plan (⏸) and an auto
+Tab2Agent is a Chrome extension that adds a plan (⏸) and an auto
 (⏵⏵) button to messages in Microsoft Teams, Outlook on the web and Gmail, and
 to Jira Cloud work items. This policy describes what it does with your data.
 
@@ -33,13 +33,13 @@ On a click, the extension passes that content to the
 same browser, which passes it to chromefile's native host on the same
 computer. The host opens a Claude Code session in a terminal tab with it.
 
-Browser 2 Agent itself sends nothing to any remote server. What happens inside
+Tab2Agent itself sends nothing to any remote server. What happens inside
 the Claude Code session you open is governed by Claude Code and your own
 settings for it, not by this extension.
 
 ## What it stores
 
-Nothing. Browser 2 Agent keeps no data, cookies or settings. chromefile's
+Nothing. Tab2Agent keeps no data, cookies or settings. chromefile's
 native host may keep local session files on your computer for the sessions it
 opens; see chromefile's documentation.
 
@@ -79,4 +79,4 @@ it.
 ## Contact
 
 Questions or concerns: open an issue at
-https://github.com/whirlwin/browser-2-agent/issues.
+https://github.com/whirlwin/tab2agent/issues.

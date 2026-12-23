@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.svg" width="128" alt="Browser 2 Agent icon: a dark tile with a teal plan button and an amber auto button"></p>
+<p align="center"><img src="assets/icon.svg" width="128" alt="Tab2Agent icon: a dark tile with a teal plan button and an amber auto button"></p>
 
-# Browser 2 Agent
+# Tab2Agent
 
 A Chrome extension that puts two small buttons on messages in Microsoft Teams,
 Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a
@@ -8,7 +8,7 @@ Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a
 work item in a new terminal tab. The toolbar popup has the same two
 buttons for any https page.
 
-Site and demo video: <https://browser2agent.whirlwin.io>
+Site and demo video: <https://tab2agent.whirlwin.io>
 
 - **Plan (⏸)**, teal like Claude Code's plan mode, opens the session in
   Claude Code's plan mode. It shows you the item and then waits for you to say
@@ -74,7 +74,7 @@ toolbar popup says chromefile does not answer.
 
 ## Install
 
-- **Chrome Web Store:** [install Browser 2 Agent](https://chromewebstore.google.com/detail/browser-2-agent/kjdbfiikhillaafopiklhjhjcioejedh).
+- **Chrome Web Store:** [install Tab2Agent](https://chromewebstore.google.com/detail/tab2agent/kjdbfiikhillaafopiklhjhjcioejedh).
 - **Load unpacked:** clone this repo, open `chrome://extensions`, turn on
   Developer mode, choose *Load unpacked* and pick the `extension/` folder.
 
@@ -132,7 +132,7 @@ There is no build step and the extension has no runtime dependencies.
 scripts/check.sh      # node --check on every JS file, manifest check, unit tests
 npm install           # only needed for the icon renderer
 npm run icons         # render assets/*.svg to extension/icons/*.png and the promo tile
-scripts/package.sh    # dist/browser-2-agent-<version>.zip for the Web Store (needs jq and zip)
+scripts/package.sh    # dist/tab2agent-<version>.zip for the Web Store (needs jq and zip)
 scripts/publish.sh    # upload that zip to the Web Store and submit it for review (see the script's header for the one-time setup)
 ```
 
@@ -148,7 +148,7 @@ adapter.
 
 1. Write `extension/sites/<id>.js`: find where the buttons go (`slots()`) and
    what to send when one is clicked (`request()`), then call
-   `Browser2AgentSite.register({ id, labels, css, debounceMs, slots, request })`.
+   `Tab2AgentSite.register({ id, labels, css, debounceMs, slots, request })`.
    Put the prompt builder in `extension/lib/core.js`, with a test.
 2. Add a `content_scripts` entry to `extension/manifest.json` that loads
    `lib/core.js`, `lib/ui.js`, `lib/site.js` and `sites/<id>.js` on the

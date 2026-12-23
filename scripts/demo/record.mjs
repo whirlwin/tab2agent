@@ -37,7 +37,7 @@ const TEAMS_URL = "https://teams.cloud.microsoft/";
 const OUTLOOK_URL = "https://outlook.office.com/mail/";
 const JIRA_URL = "https://acme-demo.atlassian.net/browse/DEMO-42";
 
-const work = mkdtempSync(join(tmpdir(), "b2a-demo-"));
+const work = mkdtempSync(join(tmpdir(), "t2a-demo-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log("[demo]", ...a);
 
@@ -221,17 +221,17 @@ if (blank) await blank.close();
 await page.bringToFront();
 
 // 1. Title card.
-await still(page, cardHtml(`${DOTS}<h1>Browser 2 Agent</h1><p>One click on a message opens a Claude Code session about it.</p>`), 2.8, "title");
+await still(page, cardHtml(`${DOTS}<h1>Tab2Agent</h1><p>One click on a message opens a Claude Code session about it.</p>`), 2.8, "title");
 
 // 2. Gmail: the plan button.
 await page.goto(GMAIL_URL);
-await page.waitForSelector('[data-browser-2-agent-mode="wait"]');
+await page.waitForSelector('[data-tab2agent-mode="wait"]');
 await installCursor(page, 760, 620);
 await caption(page, "Gmail: two buttons appear on each email");
 let from = mark();
 await page.screenshot({ path: OUT_POSTER });
 await sleep(1500);
-const planBtn = await centerOf(page, '[data-browser-2-agent-mode="wait"]');
+const planBtn = await centerOf(page, '[data-tab2agent-mode="wait"]');
 await glide(page, planBtn, 1100);
 await caption(page, "Plan (⏸): show me the email, then wait for me");
 await sleep(900);
@@ -249,9 +249,9 @@ await caption(page, "Teams: the buttons sit in the message's hover bar");
 from = mark();
 await sleep(700);
 await glide(page, await centerOf(page, '[data-mid="1764926100000"] [id="content-1764926100000"]'), 1000);
-await page.waitForSelector('[data-browser-2-agent-mid="1764926100000"][data-browser-2-agent-mode="work"]');
+await page.waitForSelector('[data-tab2agent-mid="1764926100000"][data-tab2agent-mode="work"]');
 await sleep(700);
-const autoBtn = await centerOf(page, '[data-browser-2-agent-mid="1764926100000"][data-browser-2-agent-mode="work"]');
+const autoBtn = await centerOf(page, '[data-tab2agent-mid="1764926100000"][data-tab2agent-mode="work"]');
 await glide(page, autoBtn, 800);
 await caption(page, "Auto (⏵⏵): start working on what it asks");
 await sleep(800);
@@ -263,8 +263,8 @@ const term2 = await terminalScene(opened, 8.2, "Claude Code finds the repo and g
 
 // 4. Outlook and Jira: the same buttons.
 for (const [url, anchor, text] of [
-  [OUTLOOK_URL, '[data-browser-2-agent-mode="wait"]', "Outlook on the web: next to Reactions"],
-  [JIRA_URL, '[data-browser-2-agent-mode="wait"]', "Jira Cloud: next to the status"],
+  [OUTLOOK_URL, '[data-tab2agent-mode="wait"]', "Outlook on the web: next to Reactions"],
+  [JIRA_URL, '[data-tab2agent-mode="wait"]', "Jira Cloud: next to the status"],
 ]) {
   await page.bringToFront();
   await page.goto(url);
@@ -275,13 +275,13 @@ for (const [url, anchor, text] of [
   await sleep(400);
   await glide(page, await centerOf(page, anchor), 900);
   await sleep(300);
-  await glide(page, await centerOf(page, '[data-browser-2-agent-mode="work"]'), 350);
+  await glide(page, await centerOf(page, '[data-tab2agent-mode="work"]'), 350);
   await sleep(900);
   segments.push({ page, from, to: mark() });
 }
 
 // 5. End card.
-await still(page, cardHtml(`${DOTS}<h1>Browser 2 Agent</h1><p>Works with Teams, Outlook, Gmail, Jira</p><div class="url">browser2agent.whirlwin.io</div>`), 3.2, "end");
+await still(page, cardHtml(`${DOTS}<h1>Tab2Agent</h1><p>Works with Teams, Outlook, Gmail, Jira</p><div class="url">tab2agent.whirlwin.io</div>`), 3.2, "end");
 
 // The stub saw both clicks, from this extension's id.
 const spawns = Object.values(await term2.evaluate(() => chrome.storage.session.get(null)));

@@ -5,20 +5,20 @@ the listing can be updated from the repo.
 
 ## Store listing
 
-- **Name:** Browser 2 Agent
+- **Name:** Tab2Agent
 - **Summary (132 characters max):** Plan (⏸) and auto (⏵⏵) buttons on Teams, Outlook, Gmail and Jira that open a Claude Code tab about the item. Needs chromefile.
 - **Category:** Developer Tools
 - **Language:** English
 - **Icon:** `extension/icons/icon-128.png`
 - **Screenshot:** `assets/screenshot-1280x800.png`
 - **Small promo tile:** `assets/promo-440x280.png`
-- **Homepage URL:** https://github.com/whirlwin/browser-2-agent
-- **Support URL:** https://github.com/whirlwin/browser-2-agent/issues
+- **Homepage URL:** https://github.com/whirlwin/tab2agent
+- **Support URL:** https://github.com/whirlwin/tab2agent/issues
 
 **Description:**
 
 ```
-Browser 2 Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
+Tab2Agent puts two small buttons on messages in Microsoft Teams, Outlook on the web and Gmail, and on Jira Cloud work items. One click opens a Claude Code session about that message or work item in a new terminal tab.
 
 The toolbar popup has plan and auto buttons too, for the tab you are on: a fallback on any https page when the in-page buttons do not show. They send the selected text, or the whole page.
 
@@ -40,4 +40,4 @@ Privacy: the clicked item's text goes only to the chromefile extension on the sa
   - **Host permission justification (optional `https://*/*`):** nothing is granted at install. When the user adds a site in the options page, the extension asks Chrome for access to that one site (`https://<that host>/*`), so the buttons can appear there. Deleting the site gives the access back, unless another added site still needs it.
 - **Remote code:** No, all code is in the package.
 - **Data use:** "Personal communications" (the clicked message, email or work item key, only on click) and "Website content". Not sold, not used for anything unrelated to the single purpose, not used for creditworthiness. It is passed only to the chromefile extension on the same device.
-- **Privacy policy URL:** https://github.com/whirlwin/browser-2-agent/blob/main/PRIVACY.md
+- **Privacy policy URL:** https://github.com/whirlwin/tab2agent/blob/main/PRIVACY.md

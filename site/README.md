@@ -1,6 +1,6 @@
-# browser2agent.whirlwin.io
+# tab2agent.whirlwin.io
 
-The one-page site for Browser 2 Agent at <https://browser2agent.whirlwin.io>:
+The one-page site for Tab2Agent at <https://tab2agent.whirlwin.io>:
 what the extension does, the demo video, where the buttons appear, the
 requirements and how to install it. It shares its look (colors, window cards,
 scanlines, grain and JetBrains Mono) with [whirlwin.io](https://whirlwin.io)
@@ -10,8 +10,8 @@ and [themes.whirlwin.io](https://themes.whirlwin.io).
 
 | Path | What it is |
 | --- | --- |
-| `wrangler.jsonc` | The Worker: static assets, no build step. Only `/demo.mp4` runs code |
-| `src/worker.js` | Answers byte-range requests for `/demo.mp4` with a 206, since static assets send the whole file and Safari then will not play it |
+| `wrangler.jsonc` | The Worker: static assets, no build step, on tab2agent.whirlwin.io and the old browser2agent.whirlwin.io |
+| `src/worker.js` | Redirects browser2agent.whirlwin.io (the name before the rename) to the same path on tab2agent.whirlwin.io with a 301, and answers byte-range requests for `/demo.mp4` with a 206, since static assets send the whole file and Safari then will not play it |
 | `public/index.html` | The page |
 | `public/styles.css` | All the styles |
 | `public/video.js` | The only script: stops the demo from autoplaying for people who prefer reduced motion |
@@ -55,10 +55,11 @@ cd site
 npx wrangler deploy
 ```
 
-browser2agent.whirlwin.io is a custom domain on the whirlwin.io zone in the
+tab2agent.whirlwin.io is a custom domain on the whirlwin.io zone in the
 same Cloudflare account, so the first deploy creates the DNS record and the
-certificate. The `*.workers.dev` URL and preview URLs are off. Log in once
-with `npx wrangler login`.
+certificate. browser2agent.whirlwin.io, the hostname from before the rename,
+is a second custom domain on the same Worker so that old links redirect. The `*.workers.dev` URL
+and preview URLs are off. Log in once with `npx wrangler login`.
 
 ## Link preview
 

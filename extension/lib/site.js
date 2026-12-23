@@ -2,16 +2,16 @@
 // builds them, guards their clicks and keeps the page scanned as it changes.
 // A site script only says where (slots) and what to send (request):
 //
-//   Browser2AgentSite.register({
-//     id: "gmail",           // once-only guard and default class browser-2-agent-<id>
-//     className: "...",      // optional button class instead of browser-2-agent-<id>
+//   Tab2AgentSite.register({
+//     id: "gmail",           // once-only guard and default class tab2agent-<id>
+//     className: "...",      // optional button class instead of tab2agent-<id>
 //     css: `...`,            // optional stylesheet, installed once
 //     iconSize: 20,          // optional, default 18
 //     labels: { wait, work },
 //     modes: ["wait"],       // optional, default core.MODES
 //     debounceMs: 50,        // required: delay between a DOM change and the rescan
 //     swallow: [...],        // optional events kept from the page, default SWALLOW
-//     keyAttr: "...",        // optional attribute holding slot.key, default data-browser-2-agent-key
+//     keyAttr: "...",        // optional attribute holding slot.key, default data-tab2agent-key
 //     shadow: true,          // optional, see below
 //     slots() -> [{
 //       parent,              // element the buttons go in
@@ -33,7 +33,7 @@
 // Two click styles:
 // - Default: the button is busy (aria-busy) while the request is out, then
 //   its title shows the result for a while; an error also sets
-//   data-browser-2-agent-state="error" for the site's CSS.
+//   data-tab2agent-state="error" for the site's CSS.
 // - oncePerKey (Teams): request() must return synchronously, with onceKey,
 //   and each onceKey and mode fires at most once per page load. The button
 //   is disabled and dimmed while pending, stays so on success and is
@@ -55,16 +55,16 @@
 //   (Outlook and Gmail enforce Trusted Types).
 (function (root) {
   "use strict";
-  if (root.Browser2AgentSite) return;
-  const core = root.Browser2Agent;
-  const ui = root.Browser2AgentUI;
+  if (root.Tab2AgentSite) return;
+  const core = root.Tab2Agent;
+  const ui = root.Tab2AgentUI;
 
-  const MARK = "data-browser-2-agent";
-  const MODE_ATTR = "data-browser-2-agent-mode";
-  const STATE_ATTR = "data-browser-2-agent-state";
+  const MARK = "data-tab2agent";
+  const MODE_ATTR = "data-tab2agent-mode";
+  const STATE_ATTR = "data-tab2agent-state";
   // Which adapter made a button, so two adapters on one page never count,
   // or remove, each other's buttons.
-  const SITE_ATTR = "data-browser-2-agent-site";
+  const SITE_ATTR = "data-tab2agent-site";
   const ID = /^[a-z][a-z0-9-]{0,31}$/;
   // Sites collapse the message, close the popover, open menus or run keyboard
   // shortcuts on these; keep them ours.
@@ -74,13 +74,13 @@
   const ERROR_MS = 5000;
 
   function register(adapter) {
-    if (!ID.test(adapter?.id || "")) throw new Error(`Browser2AgentSite: bad adapter id ${JSON.stringify(adapter?.id)}`);
-    const guard = `__browser2Agent${adapter.id[0].toUpperCase()}${adapter.id.slice(1)}`;
+    if (!ID.test(adapter?.id || "")) throw new Error(`Tab2AgentSite: bad adapter id ${JSON.stringify(adapter?.id)}`);
+    const guard = `__tab2Agent${adapter.id[0].toUpperCase()}${adapter.id.slice(1)}`;
     if (root[guard]) return;
     root[guard] = true;
 
     const modes = adapter.modes || core.MODES;
-    const keyAttr = adapter.keyAttr || "data-browser-2-agent-key";
+    const keyAttr = adapter.keyAttr || "data-tab2agent-key";
     const swallow = adapter.swallow || SWALLOW;
     // `${onceKey}|${mode}` already sent this page load (oncePerKey only).
     const fired = new Set();
@@ -119,7 +119,7 @@
         event.preventDefault();
         if (!event.isTrusted || busy) return;
         if (host && !exposed(host, event)) {
-          console.warn("[browser-2-agent]", "click ignored: the button was hidden or covered");
+          console.warn("[tab2agent]", "click ignored: the button was hidden or covered");
           return;
         }
         // Busy before the request so a double click cannot send twice.
@@ -156,12 +156,12 @@
         try {
           request = adapter.request(button, mode, slot);
         } catch (error) {
-          console.warn("[browser-2-agent]", error);
+          console.warn("[tab2agent]", error);
           return;
         }
         const { prompt, email, title, onceKey } = request || {};
         if (typeof prompt !== "string" || onceKey === undefined) {
-          console.warn("[browser-2-agent]", request?.error || "oncePerKey request() must return { prompt, onceKey } synchronously");
+          console.warn("[tab2agent]", request?.error || "oncePerKey request() must return { prompt, onceKey } synchronously");
           return;
         }
         const key = `${onceKey}|${mode}`;
@@ -182,7 +182,7 @@
       const label = adapter.labels[mode];
       const button = document.createElement("button");
       button.type = "button";
-      const className = slot.className ?? adapter.className ?? `browser-2-agent-${adapter.id}`;
+      const className = slot.className ?? adapter.className ?? `tab2agent-${adapter.id}`;
       if (className) button.className = className;
       button.setAttribute(MARK, "button");
       button.setAttribute(SITE_ATTR, adapter.id);
@@ -276,5 +276,5 @@
     schedule();
   }
 
-  root.Browser2AgentSite = { register };
+  root.Tab2AgentSite = { register };
 })(globalThis);

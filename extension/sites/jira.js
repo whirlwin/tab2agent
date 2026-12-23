@@ -25,7 +25,7 @@
 // Anchors are Jira's data-testid attributes, which Atlassian may rename.
 (() => {
   "use strict";
-  const core = globalThis.Browser2Agent;
+  const core = globalThis.Tab2Agent;
 
   const SITE = core.jiraSite(location.origin);
   if (!SITE || location.pathname.startsWith("/wiki")) return;
@@ -44,7 +44,7 @@
   };
 
   const CSS = `
-.browser-2-agent-jira {
+.tab2agent-jira {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -60,14 +60,14 @@
   flex: none;
   align-self: center;
 }
-.browser-2-agent-jira:hover { background: var(--ds-background-neutral-hovered, rgba(9, 30, 66, 0.14)); }
-.browser-2-agent-jira:active { background: var(--ds-background-neutral-pressed, rgba(9, 30, 66, 0.3)); }
-.browser-2-agent-jira:focus-visible { outline: 2px solid var(--ds-border-focused, #388bff); outline-offset: 2px; }
-.browser-2-agent-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-.browser-2-agent-jira[data-browser-2-agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
-.browser-2-agent-jira svg { display: block; pointer-events: none; }
+.tab2agent-jira:hover { background: var(--ds-background-neutral-hovered, rgba(9, 30, 66, 0.14)); }
+.tab2agent-jira:active { background: var(--ds-background-neutral-pressed, rgba(9, 30, 66, 0.3)); }
+.tab2agent-jira:focus-visible { outline: 2px solid var(--ds-border-focused, #388bff); outline-offset: 2px; }
+.tab2agent-jira[aria-busy="true"] { opacity: 0.4; cursor: progress; }
+.tab2agent-jira[data-tab2agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
+.tab2agent-jira svg { display: block; pointer-events: none; }
 /* The newer layout's actions row is a flex row with its own gap. */
-.browser-2-agent-jira.browser-2-agent-jira-row { margin: 0; }
+.tab2agent-jira.tab2agent-jira-row { margin: 0; }
 `;
 
   // The nearest element matching `selector` in the closest ancestor of `node`
@@ -101,7 +101,7 @@
     ));
     for (const sidebar of document.querySelectorAll(SIDEBAR)) {
       const row = actionsRow(sidebar);
-      if (row) found.push({ parent: row, before: null, childrenOnly: true, className: "browser-2-agent-jira browser-2-agent-jira-row" });
+      if (row) found.push({ parent: row, before: null, childrenOnly: true, className: "tab2agent-jira tab2agent-jira-row" });
     }
     return found;
   }
@@ -130,7 +130,7 @@
     };
   }
 
-  globalThis.Browser2AgentSite.register({
+  globalThis.Tab2AgentSite.register({
     id: "jira",
     css: CSS,
     labels: LABELS,

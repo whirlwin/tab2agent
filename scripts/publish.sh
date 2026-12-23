@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uploads dist/browser-2-agent-<version>.zip to the Chrome Web Store and
+# Uploads dist/tab2agent-<version>.zip to the Chrome Web Store and
 # submits it for review, through the Chrome Web Store API. The dashboard
 # cannot be scripted (Chrome blocks extensions on Web Store pages), so this
 # is the only way to release without clicking.
@@ -8,10 +8,11 @@
 #   scripts/publish.sh --upload  upload only, leave the draft unsubmitted
 #   scripts/publish.sh --status  show the store item's state
 #
-# One-time setup, kept outside the repo in ~/.config/browser-2-agent
-# (override with B2A_CONFIG):
+# One-time setup, kept outside the repo in ~/.config/tab2agent
+# (override with T2A_CONFIG):
 #   oauth-client.json  a Desktop OAuth client from the Google Cloud project
-#                      browser-2-agent, which has the Chrome Web Store API on
+#                      browser-2-agent (named before the rename; a project ID
+#                      cannot change), which has the Chrome Web Store API on
 #   gcloud/            a gcloud config dir of its own, holding the Web Store
 #                      refresh token; the first run opens a browser sign-in.
 # Google blocks gcloud's built-in client for the Web Store scope, hence the
@@ -20,8 +21,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-ITEM_ID="${B2A_ITEM_ID:-kjdbfiikhillaafopiklhjhjcioejedh}"
-CONF="${B2A_CONFIG:-$HOME/.config/browser-2-agent}"
+ITEM_ID="${T2A_ITEM_ID:-kjdbfiikhillaafopiklhjhjcioejedh}"
+CONF="${T2A_CONFIG:-$HOME/.config/tab2agent}"
 API="https://www.googleapis.com/chromewebstore/v1.1/items/$ITEM_ID"
 UPLOAD_API="https://www.googleapis.com/upload/chromewebstore/v1.1/items/$ITEM_ID"
 SCOPES="https://www.googleapis.com/auth/chromewebstore,https://www.googleapis.com/auth/cloud-platform"
@@ -65,7 +66,7 @@ if [ "$action" = status ]; then
 fi
 
 version="$(jq -r .version extension/manifest.json)"
-zip="dist/browser-2-agent-$version.zip"
+zip="dist/tab2agent-$version.zip"
 # Always rebuild: a zip left over from an earlier run of the same version
 # would ship stale code.
 scripts/package.sh

@@ -154,11 +154,11 @@ test("rejects senders that are not its own content scripts, without relaying", a
 
 test("popup ping never sends a spawn", async () => {
   const { sent, send } = load(() => ({ reply: { ok: false, error: "unsupported message" } }));
-  const reply = await send({ type: "browser2agent.ping" }, { id: SELF, url: "chrome-extension://x/popup/popup.html" });
+  const reply = await send({ type: "tab2agent.ping" }, { id: SELF, url: "chrome-extension://x/popup/popup.html" });
   assert.equal(reply.ok, true);
-  assert.equal(sent[0].message.type, "browser2agent.ping");
+  assert.equal(sent[0].message.type, "tab2agent.ping");
   const missing = load(() => ({ lastError: "Could not establish connection. Receiving end does not exist." }));
-  assert.equal((await missing.send({ type: "browser2agent.ping" }, { id: SELF })).ok, false);
+  assert.equal((await missing.send({ type: "tab2agent.ping" }, { id: SELF })).ok, false);
 });
 
 const RULE = { id: "c-0123456789abcdef", name: "Status", match: "https://status.example.com/*", anchor: "h1" };
@@ -244,7 +244,7 @@ test("hands content scripts only the granted rules matching their https page", a
   const other = { id: "c-00000000000000ff", name: "Other", match: "https://status.example.com/other/*" };
   const ungranted = { id: "c-00000000000000ee", name: "Nope", match: "https://nope.example.com/*" };
   const bg = load(() => ({ reply: { ok: true } }), { customSites: [RULE, other, ungranted], granted: ["https://status.example.com/*"] });
-  const ask = (sender) => bg.send({ type: "browser2agent.customRules" }, sender).then((r) => JSON.parse(JSON.stringify(r)));
+  const ask = (sender) => bg.send({ type: "tab2agent.customRules" }, sender).then((r) => JSON.parse(JSON.stringify(r)));
   const reply = await ask(customTab("https://status.example.com/x"));
   assert.equal(reply.ok, true);
   assert.deepEqual(reply.rules.map((r) => r.id), [RULE.id]);
@@ -272,7 +272,7 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 test("popup page spawn reads the tab and sends the page prompt with the text only in the email body", async () => {
   const bg = load(() => ({ reply: { ok: true } }), { tabs: { 9: { url: "https://docs.example.com/notes?x=1#top", page: PAGE } } });
   for (const mode of ["wait", "work"]) {
-    const reply = await bg.send({ type: "browser2agent.pageSpawn", tabId: 9, mode, prompt: "spoofed", origin: "https://evil.example" }, POPUP);
+    const reply = await bg.send({ type: "tab2agent.pageSpawn", tabId: 9, mode, prompt: "spoofed", origin: "https://evil.example" }, POPUP);
     assert.deepEqual(plain(reply), { ok: true, error: null });
   }
   assert.equal(bg.sent.length, 2);
@@ -292,14 +292,14 @@ test("popup page spawn reads the tab and sends the page prompt with the text onl
 test("popup page spawn prefers the selection and ignores a page address on another origin", async () => {
   const page = { ...PAGE, selection: "just this bit", href: "https://evil.example/x" };
   const bg = load(() => ({ reply: { ok: true } }), { tabs: { 9: { url: "https://docs.example.com/a", page } } });
-  assert.equal((await bg.send({ type: "browser2agent.pageSpawn", tabId: 9, mode: "wait" }, POPUP)).ok, true);
+  assert.equal((await bg.send({ type: "tab2agent.pageSpawn", tabId: 9, mode: "wait" }, POPUP)).ok, true);
   assert.equal(bg.sent[0].message.email.body, "Page: https://docs.example.com/a\n\njust this bit");
 });
 
 test("popup page spawn on a Jira work item sends the Jira prompt and no page text", async () => {
   const page = { title: "[SR-42] Fix the login - Jira", href: "https://acme.atlassian.net/browse/SR-42", text: "secret description" };
   const bg = load(() => ({ reply: { ok: true } }), { tabs: { 5: { url: "https://acme.atlassian.net/browse/SR-42", page } } });
-  assert.equal((await bg.send({ type: "browser2agent.pageSpawn", tabId: 5, mode: "wait" }, POPUP)).ok, true);
+  assert.equal((await bg.send({ type: "tab2agent.pageSpawn", tabId: 5, mode: "wait" }, POPUP)).ok, true);
   const message = plain(bg.sent[0].message);
   assert.ok(message.prompt.startsWith("Work item: SR-42 (https://acme.atlassian.net/browse/SR-42)"));
   assert.equal(message.email, undefined);
@@ -311,7 +311,7 @@ test("popup page spawn on a Jira work item sends the Jira prompt and no page tex
 test("popup page spawn refuses bad senders, modes and pages without reading the tab", async () => {
   const tabs = { 9: { url: "https://docs.example.com/", page: PAGE }, 7: { url: "http://docs.example.com/", page: PAGE }, 8: { url: undefined, page: PAGE } };
   const bg = load(() => ({ reply: { ok: true } }), { tabs });
-  const spawn = (sender, extra = {}) => bg.send({ type: "browser2agent.pageSpawn", tabId: 9, mode: "work", ...extra }, sender).then(plain);
+  const spawn = (sender, extra = {}) => bg.send({ type: "tab2agent.pageSpawn", tabId: 9, mode: "work", ...extra }, sender).then(plain);
   assert.deepEqual(await spawn(contentScript), { ok: false, error: "unknown sender" });
   assert.deepEqual(await spawn({ ...POPUP, tab: { id: 9, url: "https://docs.example.com/" } }), { ok: false, error: "unknown sender" });
   assert.deepEqual(await spawn({ id: SELF, url: `chrome-extension://${SELF}/options/options.html` }), { ok: false, error: "unknown sender" });
@@ -328,12 +328,12 @@ test("popup page spawn refuses bad senders, modes and pages without reading the 
 test("popup page spawn reports pages Chrome will not let it read, and empty pages", async () => {
   const tabs = { 3: { url: "https://chromewebstore.google.com/", page: "throw" }, 4: { url: "https://blank.example/", page: { title: "", href: "https://blank.example/", text: "  " } } };
   const bg = load(() => ({ reply: { ok: true } }), { tabs });
-  assert.deepEqual(plain(await bg.send({ type: "browser2agent.pageSpawn", tabId: 3, mode: "wait" }, POPUP)), { ok: false, error: "Chrome does not let extensions read this page." });
-  assert.deepEqual(plain(await bg.send({ type: "browser2agent.pageSpawn", tabId: 4, mode: "wait" }, POPUP)), { ok: false, error: "Found no text to send on this page." });
+  assert.deepEqual(plain(await bg.send({ type: "tab2agent.pageSpawn", tabId: 3, mode: "wait" }, POPUP)), { ok: false, error: "Chrome does not let extensions read this page." });
+  assert.deepEqual(plain(await bg.send({ type: "tab2agent.pageSpawn", tabId: 4, mode: "wait" }, POPUP)), { ok: false, error: "Found no text to send on this page." });
   assert.equal(bg.sent.length, 0);
 });
 
 test("popup page spawn passes chromefile's answer back", async () => {
   const bg = load(() => ({ lastError: "Could not establish connection. Receiving end does not exist." }), { tabs: { 9: { url: "https://docs.example.com/", page: PAGE } } });
-  assert.deepEqual(plain(await bg.send({ type: "browser2agent.pageSpawn", tabId: 9, mode: "wait" }, POPUP)), { ok: false, error: "chromefile-missing" });
+  assert.deepEqual(plain(await bg.send({ type: "tab2agent.pageSpawn", tabId: 9, mode: "wait" }, POPUP)), { ok: false, error: "chromefile-missing" });
 });

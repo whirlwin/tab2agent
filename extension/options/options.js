@@ -1,7 +1,7 @@
 // Lists, adds, edits and deletes user-defined sites. A rule is stored only
 // after Chrome grants access to its site; the service worker then registers
 // its content script. Everything is built with textContent, no innerHTML.
-const { customRule, customRules, customOrigin, originCovers } = globalThis.Browser2Agent;
+const { customRule, customRules, customOrigin, originCovers } = globalThis.Tab2Agent;
 
 const $ = (id) => document.getElementById(id);
 const form = $("form");

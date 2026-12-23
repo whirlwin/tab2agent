@@ -19,7 +19,7 @@
 // - No innerHTML anywhere.
 (() => {
   "use strict";
-  const core = globalThis.Browser2Agent;
+  const core = globalThis.Tab2Agent;
 
   const LABELS = {
     wait: "Plan (⏸): open a Claude Code session about this page (it waits for you)",
@@ -44,7 +44,7 @@ button {
 button:hover { background: rgba(127, 127, 127, 0.3); }
 button:focus-visible { outline: 2px solid #388bff; outline-offset: 2px; }
 button[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-button[data-browser-2-agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
+button[data-tab2agent-state="error"] { outline: 2px solid #c9372c; outline-offset: -2px; }
 button.floating { width: 36px; height: 36px; background: #1f2128; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); }
 button.floating:hover { background: #343844; }
 svg { display: block; pointer-events: none; }
@@ -57,7 +57,7 @@ svg { display: block; pointer-events: none; }
   let selection = "";
   document.addEventListener("pointerdown", (event) => {
     const target = event.target;
-    const ours = target?.nodeType === 1 && target.getAttribute("data-browser-2-agent") === "host";
+    const ours = target?.nodeType === 1 && target.getAttribute("data-tab2agent") === "host";
     selection = ours ? String(globalThis.getSelection?.() || "").trim() : "";
   }, true);
 
@@ -66,7 +66,7 @@ svg { display: block; pointer-events: none; }
     try {
       return [...document.querySelectorAll(selector)];
     } catch (error) {
-      console.warn("[browser-2-agent]", `${rule.name}: bad selector ${JSON.stringify(selector)}`, error);
+      console.warn("[tab2agent]", `${rule.name}: bad selector ${JSON.stringify(selector)}`, error);
       return [];
     }
   }
@@ -99,7 +99,7 @@ svg { display: block; pointer-events: none; }
       try {
         item = slot.anchor ? slot.anchor.closest(rule.item) : document.querySelector(rule.item);
       } catch (error) {
-        console.warn("[browser-2-agent]", error);
+        console.warn("[tab2agent]", error);
       }
       if (item) return item.innerText || item.textContent || "";
     }
@@ -110,10 +110,10 @@ svg { display: block; pointer-events: none; }
 
   function register(rule) {
     if (!validSelector(rule.anchor) || !validSelector(rule.item)) {
-      console.warn("[browser-2-agent]", `${rule.name}: skipped, its anchor or item is not a valid CSS selector`);
+      console.warn("[tab2agent]", `${rule.name}: skipped, its anchor or item is not a valid CSS selector`);
       return;
     }
-    globalThis.Browser2AgentSite.register({
+    globalThis.Tab2AgentSite.register({
       id: rule.id,
       shadow: true,
       css: CSS,
@@ -133,9 +133,9 @@ svg { display: block; pointer-events: none; }
     });
   }
 
-  chrome.runtime.sendMessage({ type: "browser2agent.customRules" }).then((reply) => {
+  chrome.runtime.sendMessage({ type: "tab2agent.customRules" }).then((reply) => {
     for (const rule of core.customRules(reply?.rules)) {
       if (core.matchPattern(rule.match, location.href)) register(rule);
     }
-  }, (error) => console.warn("[browser-2-agent]", error));
+  }, (error) => console.warn("[tab2agent]", error));
 })();

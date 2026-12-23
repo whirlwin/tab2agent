@@ -4,7 +4,7 @@
 // is not linked anywhere until that feature is ready.)
 const status = document.getElementById("status");
 
-chrome.runtime.sendMessage({ type: "browser2agent.ping" }).then(
+chrome.runtime.sendMessage({ type: "tab2agent.ping" }).then(
   (reply) => show(reply?.ok === true),
   () => show(false),
 );
@@ -49,7 +49,7 @@ currentTab().then((tab) => {
       pageShow("", "Opening Claude Code…");
       let reply;
       try {
-        reply = await chrome.runtime.sendMessage({ type: "browser2agent.pageSpawn", tabId: tab.id, mode });
+        reply = await chrome.runtime.sendMessage({ type: "tab2agent.pageSpawn", tabId: tab.id, mode });
       } catch (error) {
         reply = { ok: false, error: String(error?.message || error) };
       }

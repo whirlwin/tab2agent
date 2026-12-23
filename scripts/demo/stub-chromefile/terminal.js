@@ -1,5 +1,5 @@
 // A staged terminal tab for the demo recording. It shows `claude` starting
-// with the prompt Browser 2 Agent really sent (as chromefile's host would
+// with the prompt Tab2Agent really sent (as chromefile's host would
 // pass it, email attached), then a short scripted reply that follows the
 // prompt's Step 1 and Step 2. Nothing here runs Claude: the reply is canned.
 // All page text is set with textContent.

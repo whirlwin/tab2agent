@@ -24,11 +24,11 @@
 // Anchors are Teams' data-tid attributes and ids, which Microsoft may rename.
 (() => {
   "use strict";
-  const core = globalThis.Browser2Agent;
+  const core = globalThis.Tab2Agent;
 
   const POPOVER_ID = /^(\d+)-popover-surface$/;
   const MESSAGE_BODY_ID = /^message-body-(\d+)$/;
-  const BUTTON_ATTR = "data-browser-2-agent-mid";
+  const BUTTON_ATTR = "data-tab2agent-mid";
   const LABELS = {
     wait: "Plan (⏸): open a Claude Code session about this message (it waits for you)",
     work: "Auto (⏵⏵): have Claude Code start working on what this message asks",
@@ -186,7 +186,7 @@
     return { prompt: core.teamsPrompt({ chatId, mid, link, mode }), email, title, onceKey: `${chatId}|${mid}` };
   }
 
-  globalThis.Browser2AgentSite.register({
+  globalThis.Tab2AgentSite.register({
     id: "teams",
     labels: LABELS,
     debounceMs: 100,

@@ -4,8 +4,8 @@
 // text must never be parsed as markup).
 (function (root) {
   "use strict";
-  if (root.Browser2AgentUI) return;
-  const { CHROMEFILE_URL, CHROMEFILE_MISSING } = root.Browser2Agent;
+  if (root.Tab2AgentUI) return;
+  const { CHROMEFILE_URL, CHROMEFILE_MISSING } = root.Tab2Agent;
 
   const NS = "http://www.w3.org/2000/svg";
   const COLORS = { wait: "#48968C", work: "#FFC107" };
@@ -85,7 +85,7 @@ button:focus-visible { outline: 2px solid #8ab4ff; }
   function toast(text, link) {
     dismissToast();
     const host = document.createElement("div");
-    host.setAttribute("data-browser-2-agent", "toast");
+    host.setAttribute("data-tab2agent", "toast");
     const shadow = host.attachShadow({ mode: "closed" });
     try {
       shadow.adoptedStyleSheets = [sheet(TOAST_CSS)];
@@ -123,10 +123,10 @@ button:focus-visible { outline: 2px solid #8ab4ff; }
   function reportReply(reply) {
     if (reply?.ok === true) return;
     if (reply?.error === CHROMEFILE_MISSING) {
-      toast("Browser 2 Agent needs chromefile to open Claude Code tabs.", { href: CHROMEFILE_URL, text: "Get chromefile on GitHub" });
+      toast("Tab2Agent needs chromefile to open Claude Code tabs.", { href: CHROMEFILE_URL, text: "Get chromefile on GitHub" });
       return;
     }
-    toast(`Browser 2 Agent: ${reply?.error || "no answer from the extension"}`);
+    toast(`Tab2Agent: ${reply?.error || "no answer from the extension"}`);
   }
 
   // Sends { type: "claude.spawn", prompt, email, title, mode } to this
@@ -141,10 +141,10 @@ button:focus-visible { outline: 2px solid #8ab4ff; }
       reply = { ok: false, error: String(error?.message || error) };
     }
     if (!reply || typeof reply !== "object") reply = { ok: false, error: "no answer from the extension" };
-    if (reply.ok !== true) console.warn("[browser-2-agent]", reply.error);
+    if (reply.ok !== true) console.warn("[tab2agent]", reply.error);
     reportReply(reply);
     return reply;
   }
 
-  root.Browser2AgentUI = { COLORS, icon, installStyles, toast, spawn };
+  root.Tab2AgentUI = { COLORS, icon, installStyles, toast, spawn };
 })(globalThis);

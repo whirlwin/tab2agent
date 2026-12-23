@@ -555,5 +555,5 @@ ${step2}`;
     relayResult,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
-  else root.Browser2Agent = api;
+  else root.Tab2Agent = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

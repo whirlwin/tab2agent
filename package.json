@@ -1,8 +1,8 @@
 {
-  "name": "browser-2-agent",
+  "name": "tab2agent",
   "version": "0.4.1",
   "private": true,
-  "description": "Development scripts for the Browser 2 Agent Chrome extension. The extension itself has no dependencies.",
+  "description": "Development scripts for the Tab2Agent Chrome extension. The extension itself has no dependencies.",
   "license": "MIT",
   "scripts": {
     "test": "node --test test/*.test.js",

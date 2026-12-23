@@ -16,7 +16,7 @@
 // "Reply"); a localized Outlook will not match them.
 (() => {
   "use strict";
-  const core = globalThis.Browser2Agent;
+  const core = globalThis.Tab2Agent;
 
   const MESSAGE = 'div[aria-label="Email message"]';
   const LABELS = {
@@ -25,7 +25,7 @@
   };
 
   const CSS = `
-.browser-2-agent-mail {
+.tab2agent-mail {
   all: unset;
   box-sizing: border-box;
   display: inline-flex;
@@ -41,15 +41,15 @@
   cursor: pointer;
   flex: none;
 }
-.browser-2-agent-mail:hover { background: var(--colorSubtleBackgroundHover, rgba(0, 0, 0, 0.06)); }
-.browser-2-agent-mail:active { background: var(--colorSubtleBackgroundPressed, rgba(0, 0, 0, 0.1)); }
-.browser-2-agent-mail:focus-visible {
+.tab2agent-mail:hover { background: var(--colorSubtleBackgroundHover, rgba(0, 0, 0, 0.06)); }
+.tab2agent-mail:active { background: var(--colorSubtleBackgroundPressed, rgba(0, 0, 0, 0.1)); }
+.tab2agent-mail:focus-visible {
   outline: 2px solid var(--colorStrokeFocus2, #000);
   outline-offset: -2px;
 }
-.browser-2-agent-mail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
-.browser-2-agent-mail[data-browser-2-agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
-.browser-2-agent-mail svg { display: block; pointer-events: none; }
+.tab2agent-mail[aria-busy="true"] { opacity: 0.4; cursor: progress; }
+.tab2agent-mail[data-tab2agent-state="error"] { outline: 2px solid #b10e1c; outline-offset: -2px; }
+.tab2agent-mail svg { display: block; pointer-events: none; }
 `;
 
   // Email data ----------------------------------------------------------------
@@ -114,9 +114,9 @@
     return { prompt: core.outlookPrompt(mode, location.href), email: collectEmail(message) };
   }
 
-  globalThis.Browser2AgentSite.register({
+  globalThis.Tab2AgentSite.register({
     id: "outlook",
-    className: "browser-2-agent-mail",
+    className: "tab2agent-mail",
     css: CSS,
     labels: LABELS,
     debounceMs: 50,

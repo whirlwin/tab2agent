@@ -9,7 +9,7 @@
     <g transform="translate(17.60 61.60) scale(2.800)"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/></g>
     <g transform="translate(65.60 61.60) scale(2.800)"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#FFC107" stroke="#FFC107" stroke-width="0.6" stroke-linejoin="round"/></g>
   </g>
-  <text x="212" y="140" font-family="Helvetica" font-size="52" font-weight="bold" fill="#16181E">Browser 2 Agent</text>
+  <text x="212" y="140" font-family="Helvetica" font-size="52" font-weight="bold" fill="#16181E">Tab2Agent</text>
   <text x="212" y="184" font-family="Helvetica" font-size="26" fill="#4A4F5C">One click from a Teams message, email or Jira work item to a Claude Code tab</text>
   <rect x="96" y="250" width="1088" height="230" rx="16" fill="#FFFFFF" stroke="#DADDE3"/>
   <text x="136" y="300" font-family="Helvetica" font-size="22" fill="#6B7080">Outlook web, next to Reply</text>

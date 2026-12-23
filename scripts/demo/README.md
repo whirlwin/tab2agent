@@ -24,8 +24,8 @@ Set `KEEP=1` to keep the raw per-tab recordings; the script prints where they ar
   gets chromefile's id (`cbapdndkoijjfggigdfalnjgjopdebid`) and receives the messages
   unchanged. Instead of opening iTerm2 it opens `terminal.html`, a generic terminal
   window that shows the prompt the extension really sent, followed by a scripted reply.
-  No Claude runs. The recorder fails if the stub did not get both clicks from Browser 2
-  Agent's id (`ifijanjjndpinimkbobdpkejgdepfddf`).
+  No Claude runs. The recorder fails if the stub did not get both clicks from Tab2Agent's
+  id (`ifijanjjndpinimkbobdpkejgdepfddf`).
 - **The cursor is drawn.** Playwright's video has no pointer, so each page gets an
   overlay cursor that follows the real mouse events, plus a ripple on click.
 

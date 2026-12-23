@@ -1,6 +1,6 @@
 // Stand-in for chromefile, for the demo recording only. It carries
-// chromefile's public key, so it gets chromefile's extension id and Browser 2
-// Agent talks to it unchanged. Instead of asking a native host to open an
+// chromefile's public key, so it gets chromefile's extension id and Tab2Agent
+// talks to it unchanged. Instead of asking a native host to open an
 // iTerm2 tab, it opens its own terminal.html tab showing a staged session.
 //
 // Each claude.spawn is kept in chrome.storage.session with the sender's

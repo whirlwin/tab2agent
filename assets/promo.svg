@@ -18,7 +18,7 @@
     <g transform="translate(17.60 61.60) scale(2.800)"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="#48968C"/></g>
     <g transform="translate(65.60 61.60) scale(2.800)"><path d="M1.5 2.75v10.5L8 8z M8 2.75v10.5L14.5 8z" fill="#FFC107" stroke="#FFC107" stroke-width="0.6" stroke-linejoin="round"/></g>
   </g>
-  <text x="172" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F2F3F5">Browser 2 Agent</text>
+  <text x="172" y="124" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F2F3F5">Tab2Agent</text>
   <text x="174" y="156" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#6BB5AB">Plan: open it and wait.</text>
   <text x="174" y="178" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#FFC107">Auto: start working on it.</text>
   <text x="174" y="208" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#A9ADB7">Teams, Outlook, Gmail and Jira</text>

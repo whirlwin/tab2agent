@@ -11,7 +11,7 @@
 // registered: one per rule whose site the user granted access to.
 importScripts("lib/core.js");
 
-const core = globalThis.Browser2Agent;
+const core = globalThis.Tab2Agent;
 const { CHROMEFILE_ID, relayPayload, relayResult, customRules, customOrigin, matchPattern } = core;
 
 const CUSTOM_PREFIX = "custom-";
@@ -52,7 +52,7 @@ async function syncNow() {
 // so syncs run one after another, never overlapping.
 let syncing = Promise.resolve();
 function syncCustomSites() {
-  syncing = syncing.then(syncNow).catch((error) => console.warn("[browser-2-agent] sync", error));
+  syncing = syncing.then(syncNow).catch((error) => console.warn("[tab2agent] sync", error));
   return syncing;
 }
 
@@ -68,9 +68,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
 // rules directly; custom.js asks the worker for its own (below).
 function lockStorage() {
   try {
-    chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" })?.catch?.((error) => console.warn("[browser-2-agent] storage access", error));
+    chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" })?.catch?.((error) => console.warn("[tab2agent] storage access", error));
   } catch (error) {
-    console.warn("[browser-2-agent] storage access", error);
+    console.warn("[tab2agent] storage access", error);
   }
 }
 lockStorage();
@@ -206,7 +206,7 @@ async function pageSpawn(msg) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg?.type === "browser2agent.pageSpawn") {
+  if (msg?.type === "tab2agent.pageSpawn") {
     if (!isPopup(sender)) {
       sendResponse({ ok: false, error: "unknown sender" });
       return false;
@@ -217,8 +217,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   // The popup's reachability check: a message type chromefile does not
   // support, so it can never open a tab. Any answer means chromefile is there.
-  if (msg?.type === "browser2agent.ping" && sender.id === chrome.runtime.id && !sender.tab) {
-    toChromefile({ type: "browser2agent.ping" }, (lastError, reply) => {
+  if (msg?.type === "tab2agent.ping" && sender.id === chrome.runtime.id && !sender.tab) {
+    toChromefile({ type: "tab2agent.ping" }, (lastError, reply) => {
       const missing = relayResult(lastError, reply ?? {}).error === "chromefile-missing";
       sendResponse({ ok: !missing });
     });
@@ -226,7 +226,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   // custom.js asks for the granted rules that match its page.
-  if (msg?.type === "browser2agent.customRules") {
+  if (msg?.type === "tab2agent.customRules") {
     const url = customSenderUrl(sender);
     if (!url) {
       sendResponse({ ok: false, rules: [] });
