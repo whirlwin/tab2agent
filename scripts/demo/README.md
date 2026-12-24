@@ -5,7 +5,10 @@
 - `site/public/demo.mp4` (H.264, 1280x800, no audio) and its poster `site/public/demo-poster.png`
 - `assets/demo.gif` (640 wide) for the README
 
-It needs ffmpeg on `PATH` and Playwright's Chromium (`npx playwright install chromium`).
+`npm run screenshots` takes the two Web Store screenshots of the buttons on the same staged
+Teams and Outlook pages: `assets/screenshot-teams-1280x800.png` and `assets/screenshot-outlook-1280x800.png`.
+
+Both need ffmpeg on `PATH` and Playwright's Chromium (`npx playwright install chromium`).
 Set `KEEP=1` to keep the raw per-tab recordings; the script prints where they are.
 
 ## Everything in it is staged

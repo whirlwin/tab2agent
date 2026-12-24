@@ -10,7 +10,9 @@ the listing can be updated from the repo.
 - **Category:** Developer Tools
 - **Language:** English
 - **Icon:** `extension/icons/icon-128.png`
-- **Screenshot:** `assets/screenshot-1280x800.png`
+- **Screenshots:** `assets/screenshot-1280x800.png`, `assets/screenshot-teams-1280x800.png` and
+  `assets/screenshot-outlook-1280x800.png` (the last two from `npm run screenshots`)
+- **Promo video:** the demo on YouTube (`site/public/demo.mp4`, made by `npm run demo`)
 - **Small promo tile:** `assets/promo-440x280.png`
 - **Homepage URL:** https://github.com/whirlwin/tab2agent
 - **Support URL:** https://github.com/whirlwin/tab2agent/issues

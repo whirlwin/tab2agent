@@ -9,7 +9,8 @@
     "check": "scripts/check.sh",
     "icons": "node scripts/icons.mjs",
     "package": "scripts/package.sh",
-    "demo": "node scripts/demo/record.mjs"
+    "demo": "node scripts/demo/record.mjs",
+    "screenshots": "node scripts/demo/screenshots.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "2.6.2",
